@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>AI对话生成图片</title>
+    <meta name="description" content="一个模拟与 AI 对话生成图片的网页原型（HTML/CSS/JS 原生实现）" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <div class="brand">
+          <svg class="logo" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60a5fa"></stop>
+                <stop offset="100%" stop-color="#2563eb"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)"></rect>
+            <path
+              d="M8 10.2c0-.66.54-1.2 1.2-1.2h5.4c.66 0 1.2.54 1.2 1.2v1.9c0 .66-.54 1.2-1.2 1.2H12l-2.4 2v-2H9.2A1.2 1.2 0 0 1 8 12.1v-1.9Z"
+              fill="#fff"
+              opacity=".95"
+            ></path>
+          </svg>
+          <span class="brand-name">AI对话生成图片</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container app">
+      <div class="controls">
+        <div class="controls-left">
+          <div class="credits-display">
+            <span class="credits-icon">💎</span>
+            <span class="credits-text">积分：</span>
+            <span id="creditsCount" class="credits-count">10000</span>
+          </div>
+          
+          <div class="mode-switch">
+            <button id="imageModeBtn" class="mode-btn active" type="button">
+              <span class="mode-icon">🎨</span>
+              <span>生图模式</span>
+            </button>
+            <button id="chatModeBtn" class="mode-btn" type="button">
+              <span class="mode-icon">💬</span>
+              <span>聊天模式</span>
+            </button>
+          </div>
+
+          <div id="imageControls" class="mode-controls">
+            <label class="image-count-label">
+              生成数量：
+              <select id="imageCount" class="image-count-select">
+                <option value="1">1张 (5积分)</option>
+                <option value="2">2张 (10积分)</option>
+                <option value="3">3张 (15积分)</option>
+                <option value="4">4张 (20积分)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="chatControls" class="mode-controls" style="display: none;">
+            <span class="chat-cost-info">文字聊天：1积分/次</span>
+          </div>
+
+          <button id="apiKeyBtn" class="btn" type="button">设置API</button>
+        </div>
+        <div class="controls-right">
+          <button id="rechargeBtn" class="btn btn-recharge" type="button">充值积分</button>
+          <button id="clearBtn" class="btn" type="button">清空对话</button>
+          <button id="exportBtn" class="btn" type="button">导出JSON</button>
+        </div>
+      </div>
+
+      <section id="chat" class="chat-container" aria-live="polite" aria-label="聊天记录"></section>
+
+      <form id="composer" class="composer" autocomplete="off" aria-label="输入与发送区域">
+        <textarea
+          id="promptInput"
+          class="prompt-input"
+          placeholder="输入你的提示词，例如：一只坐在月亮上的猫，赛博朋克风格"
+          aria-label="提示词输入框"
+          rows="1"
+        ></textarea>
+        <button id="sendBtn" class="btn-primary" type="submit" aria-label="生成图片">
+          <span id="sendBtnText">生成</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- API Key 配置弹窗 -->
+    <div id="apiKeyModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>配置硅基流动 API Key</h3>
+          <button id="closeModal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>请输入你的硅基流动 API Key 以使用真实的 AI 生图功能：</p>
+          <input id="apiKeyInput" type="password" placeholder="sk-xxxxxxxxxxxxxxxx" class="api-key-input">
+          <p class="api-tip">
+            <small>
+              API Key 仅保存在本地浏览器中，不会上传到服务器。<br>
+              获取 API Key：<a href="https://cloud.siliconflow.cn" target="_blank">硅基流动官网</a>
+            </small>
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button id="saveApiKey" class="btn-primary">保存</button>
+          <button id="cancelApiKey" class="btn">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
